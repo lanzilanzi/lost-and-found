@@ -1,0 +1,21 @@
+# Render 免费 Web 服务蓝图
+# 用法：把本目录推到 GitHub 仓库，在 Render 选择 New > Blueprint 并选中该仓库
+services:
+  - type: web
+    name: lost-and-found
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Render 自动生成足够强度的随机值
+      - key: APP_JWT_SECRET
+        generateValue: true
+      # 免费实例内存 512MB，限制堆大小避免被 OOM 杀掉
+      - key: JAVA_OPTS
+        value: -Xmx256m -XX:MaxMetaspaceSize=128m
+      - key: APP_UPLOAD_DIR
+        value: /app/uploads
+      - key: TZ
+        value: Asia/Shanghai

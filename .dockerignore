@@ -1,0 +1,10 @@
+target
+data
+uploads
+.idea
+.git
+*.zip
+*.log
+*.docx
+*.xlsx
+node_modules

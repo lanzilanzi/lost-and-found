@@ -1,0 +1,8 @@
+target/
+data/
+uploads/
+.idea/
+*.log
+*.zip
+.env
+node_modules/
